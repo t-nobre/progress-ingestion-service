@@ -2,6 +2,28 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Activity Progress</title>
+
+    <style>
+        table {
+            border-collapse: collapse; /* remove borda dupla */
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            text-align: left;
+        }
+
+        /* alinhamento à direita */
+        .right {
+            text-align: right;
+        }
+    </style>
 </head>
 
 <body>
@@ -37,15 +59,15 @@
 
 <br/>
 
-<table border="1">
+<table>
     <thead>
     <tr>
         <th>Date</th>
         <th>Type</th>
         <th>Activity</th>
-        <th>Unit of Measure</th>
-        <th>Planned</th>
-        <th>Executed</th>
+        <th class="right">Unit of Measure</th>
+        <th class="right">Planned</th>
+        <th class="right">Executed</th>
     </tr>
     </thead>
 
@@ -54,9 +76,9 @@
         <td th:text="${row.date()}"></td>
         <td th:text="${row.type()}"></td>
         <td th:text="${row.activity()}"></td>
-        <td th:text="${row.unit()}"></td>
-        <td th:text="${row.planned()}"></td>
-        <td th:text="${row.executed()}"></td>
+        <td class="right" th:text="${row.unit()}"></td>
+        <td class="right" th:text="${row.planned()}"></td>
+        <td class="right" th:text="${row.executed()}"></td>
     </tr>
 
     <tr th:if="${#lists.isEmpty(rows)}">
