@@ -4,7 +4,7 @@ import com.tn.progressingestion.aggregation.ProgressAggregator;
 import com.tn.progressingestion.domain.UploadType;
 import com.tn.progressingestion.entity.UploadJob;
 import com.tn.progressingestion.parser.ActivityProgressCsvParser;
-import com.tn.progressingestion.persistence.ActivityProgressPersistence;
+import com.tn.progressingestion.persistence.ActivityProgressJdbcPersistence;
 import com.tn.progressingestion.storage.FileStorage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,7 +23,7 @@ public class ProgressIngestionJob {
 
     private final ProgressAggregator aggregator;
 
-    private final ActivityProgressPersistence persistence;
+    private final ActivityProgressJdbcPersistence persistence;
 
     private final FileStorage fileStorage;
 
@@ -58,6 +58,5 @@ public class ProgressIngestionJob {
             aggregator.clear();
         }
     }
-
 
 }

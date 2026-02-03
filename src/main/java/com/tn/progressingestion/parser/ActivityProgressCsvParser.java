@@ -4,6 +4,7 @@ import com.tn.progressingestion.domain.ActivityType;
 import com.tn.progressingestion.domain.Unit;
 import com.tn.progressingestion.domain.UploadType;
 import com.tn.progressingestion.dto.ActivityProgressDTO;
+import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
 import java.io.InputStream;
@@ -12,8 +13,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.stream.Stream;
 
+@Component
 public class ActivityProgressCsvParser {
-
 
     public Stream<ActivityProgressDTO> parse(
             InputStream inputStream,

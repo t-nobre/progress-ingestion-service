@@ -3,10 +3,12 @@ package com.tn.progressingestion.aggregation;
 import com.tn.progressingestion.domain.ActivityProgressAggregate;
 import com.tn.progressingestion.domain.ActivityProgressKey;
 import com.tn.progressingestion.dto.ActivityProgressDTO;
+import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@Component
 public class ProgressAggregator {
 
     Map<ActivityProgressKey, ActivityProgressAggregate> snapshot = new  HashMap<>();
